@@ -232,6 +232,13 @@ function ShikakuScreen:onUndo()
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint keeps it out of the records (no clock here).
+function ShikakuScreen:solveRecord()
+    if not self.board:checkWin() then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.board.difficulty }
+end
+
 function ShikakuScreen:isRoundOver()
     return self.board:checkWin()
 end
